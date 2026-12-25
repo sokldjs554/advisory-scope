@@ -10,6 +10,10 @@ dependencies = [
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
     "pyyaml>=6.0",
+    "pysigma>=2.5.0",
+    "pysigma-backend-sqlite>=2.4.0",
+    "evtx>=0.18.0",
+    "defusedxml>=0.7.1",
 ]
 
 [dependency-groups]
@@ -19,6 +23,7 @@ dev = [
     "ruff>=0.6",
     "mypy>=1.11",
     "types-PyYAML",
+    "types-defusedxml>=0.7.0.20260504",
 ]
 
 [build-system]
@@ -43,3 +48,9 @@ select = ["E", "F", "I", "B", "UP"]
 python_version = "3.11"
 strict = true
 files = ["src"]
+
+[[tool.mypy.overrides]]
+# 타입 정보를 제공하지 않는 라이브러리
+module = ["re2", "evtx", "sigma.backends.sqlite", "sigma.backends.sqlite.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

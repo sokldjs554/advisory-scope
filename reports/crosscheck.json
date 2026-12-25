@@ -1,0 +1,337 @@
+{
+ "sigma_commit": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
+ "engine_version": "1",
+ "samples": {
+  "samples": 474,
+  "ours_fired": 474,
+  "official_fired": 474,
+  "ours_equals_official": 473,
+  "ours_equals_declared": 444,
+  "declared_available": 444,
+  "official_equals_declared": 443,
+  "disagreements": [
+   {
+    "rule_id": "06d71506-7beb-4f22-8888-e2e5e2ca7fd8",
+    "sample": "regression_data/rules/windows/builtin/win_alert_mimikatz_keywords/06d71506-7beb-4f22-8888-e2e5e2ca7fd8.evtx",
+    "declared": 1,
+    "official": 2,
+    "ours": 1,
+    "status": "ok",
+    "reason": "",
+    "rule": "rules/windows/builtin/win_alert_mimikatz_keywords.yml"
+   }
+  ]
+ },
+ "baselines": [
+  {
+   "logset": "win7-x86",
+   "logset_sha256": "532ab83e474036e71ce491ad943f945f04bc796b6613b2e3f5a6abb109a86093",
+   "events": 130028,
+   "unreadable": 0,
+   "rules": 3042,
+   "statuses": {
+    "ok": 2341,
+    "unsupported": 184,
+    "unverifiable": 517
+   },
+   "not_run_reasons": {
+    "log source category=… product=None has no Windows event mapping": 106,
+    "log source category=… product=… has no Windows event mapping": 55,
+    "product=… is not a Windows log source": 16,
+    "service=… has no known Windows channel": 5,
+    "SigmaPlaceholderError: Attempt to convert unhandled placeholder … into query.": 2
+   },
+   "informational_not_compared": {
+    "rules": 13,
+    "official_fired": 0,
+    "ours_fired": 3
+   },
+   "not_run_not_compared": {
+    "rules": 184,
+    "official_fired": 0
+   },
+   "rules_compared": 2845,
+   "rules_with_identical_matches": 2843,
+   "official_rules_fired": 22,
+   "disagreements": [
+    {
+     "rule_id": "69aeb277-f15f-4d2d-b32a-55e883609563",
+     "rule": "rules/windows/builtin/security/win_security_disable_event_auditing.yml",
+     "status": "ok",
+     "reason": "",
+     "ours": 3,
+     "official": 12,
+     "only_ours": [],
+     "only_official": [
+      [
+       "Security.evtx",
+       386
+      ],
+      [
+       "Security.evtx",
+       387
+      ],
+      [
+       "Security.evtx",
+       389
+      ],
+      [
+       "Security.evtx",
+       391
+      ],
+      [
+       "Security.evtx",
+       392
+      ]
+     ],
+     "missing_fields": []
+    },
+    {
+     "rule_id": "ab4561b1-6c7e-48a7-ad08-087cfb9ce8f1",
+     "rule": "rules/windows/builtin/security/win_security_disable_event_auditing_critical.yml",
+     "status": "ok",
+     "reason": "",
+     "ours": 9,
+     "official": 0,
+     "only_ours": [
+      [
+       "Security.evtx",
+       386
+      ],
+      [
+       "Security.evtx",
+       387
+      ],
+      [
+       "Security.evtx",
+       389
+      ],
+      [
+       "Security.evtx",
+       391
+      ],
+      [
+       "Security.evtx",
+       392
+      ]
+     ],
+     "only_official": [],
+     "missing_fields": []
+    }
+   ]
+  },
+  {
+   "logset": "Logs_Client",
+   "logset_sha256": "7ba6774928f053292899b4d70a6ccb4543e4cc2a4a4a1d8150996dcf0c86d4b4",
+   "events": 784156,
+   "unreadable": 0,
+   "rules": 3042,
+   "statuses": {
+    "ok": 2694,
+    "unsupported": 184,
+    "unverifiable": 164
+   },
+   "not_run_reasons": {
+    "log source category=… product=None has no Windows event mapping": 106,
+    "log source category=… product=… has no Windows event mapping": 55,
+    "product=… is not a Windows log source": 16,
+    "service=… has no known Windows channel": 5,
+    "SigmaPlaceholderError: Attempt to convert unhandled placeholder … into query.": 2
+   },
+   "informational_not_compared": {
+    "rules": 13,
+    "official_fired": 0,
+    "ours_fired": 5
+   },
+   "not_run_not_compared": {
+    "rules": 184,
+    "official_fired": 0
+   },
+   "rules_compared": 2845,
+   "rules_with_identical_matches": 2845,
+   "official_rules_fired": 40,
+   "disagreements": []
+  },
+  {
+   "logset": "Win2022-AD",
+   "logset_sha256": "f69ce233728f801983309e71db8d0dcdc8f0cf4286ee01d15c7199623346f241",
+   "events": 451934,
+   "unreadable": 0,
+   "rules": 3042,
+   "statuses": {
+    "ok": 2715,
+    "unsupported": 184,
+    "unverifiable": 143
+   },
+   "not_run_reasons": {
+    "log source category=… product=None has no Windows event mapping": 106,
+    "log source category=… product=… has no Windows event mapping": 55,
+    "product=… is not a Windows log source": 16,
+    "service=… has no known Windows channel": 5,
+    "SigmaPlaceholderError: Attempt to convert unhandled placeholder … into query.": 2
+   },
+   "informational_not_compared": {
+    "rules": 13,
+    "official_fired": 0,
+    "ours_fired": 5
+   },
+   "not_run_not_compared": {
+    "rules": 184,
+    "official_fired": 0
+   },
+   "rules_compared": 2845,
+   "rules_with_identical_matches": 2840,
+   "official_rules_fired": 26,
+   "disagreements": [
+    {
+     "rule_id": "60167e5c-84b2-4c95-a7ac-86281f27c445",
+     "rule": "rules/windows/powershell/powershell_classic/posh_pc_remote_powershell_session.yml",
+     "status": "ok",
+     "reason": "",
+     "ours": 2,
+     "official": 0,
+     "only_ours": [
+      [
+       "Windows PowerShell.evtx",
+       18
+      ],
+      [
+       "Windows PowerShell.evtx",
+       68
+      ]
+     ],
+     "only_official": [],
+     "missing_fields": []
+    },
+    {
+     "rule_id": "69aeb277-f15f-4d2d-b32a-55e883609563",
+     "rule": "rules/windows/builtin/security/win_security_disable_event_auditing.yml",
+     "status": "ok",
+     "reason": "",
+     "ours": 4,
+     "official": 17,
+     "only_ours": [],
+     "only_official": [
+      [
+       "Security.evtx",
+       477
+      ],
+      [
+       "Security.evtx",
+       478
+      ],
+      [
+       "Security.evtx",
+       480
+      ],
+      [
+       "Security.evtx",
+       482
+      ],
+      [
+       "Security.evtx",
+       483
+      ]
+     ],
+     "missing_fields": []
+    },
+    {
+     "rule_id": "ab4561b1-6c7e-48a7-ad08-087cfb9ce8f1",
+     "rule": "rules/windows/builtin/security/win_security_disable_event_auditing_critical.yml",
+     "status": "ok",
+     "reason": "",
+     "ours": 13,
+     "official": 0,
+     "only_ours": [
+      [
+       "Security.evtx",
+       477
+      ],
+      [
+       "Security.evtx",
+       478
+      ],
+      [
+       "Security.evtx",
+       480
+      ],
+      [
+       "Security.evtx",
+       482
+      ],
+      [
+       "Security.evtx",
+       483
+      ]
+     ],
+     "only_official": [],
+     "missing_fields": []
+    },
+    {
+     "rule_id": "d7326048-328b-4d5e-98af-86e84b17c765",
+     "rule": "rules-threat-hunting/windows/powershell/powershell_classic/posh_pc_alternate_powershell_hosts.yml",
+     "status": "ok",
+     "reason": "",
+     "ours": 11,
+     "official": 0,
+     "only_ours": [
+      [
+       "Windows PowerShell.evtx",
+       111
+      ],
+      [
+       "Windows PowerShell.evtx",
+       123
+      ],
+      [
+       "Windows PowerShell.evtx",
+       134
+      ],
+      [
+       "Windows PowerShell.evtx",
+       18
+      ],
+      [
+       "Windows PowerShell.evtx",
+       27
+      ]
+     ],
+     "only_official": [],
+     "missing_fields": []
+    },
+    {
+     "rule_id": "df9a0e0e-fedb-4d6c-8668-d765dfc92aa7",
+     "rule": "rules/windows/powershell/powershell_classic/posh_pc_wsman_com_provider_no_powershell.yml",
+     "status": "ok",
+     "reason": "",
+     "ours": 11,
+     "official": 0,
+     "only_ours": [
+      [
+       "Windows PowerShell.evtx",
+       109
+      ],
+      [
+       "Windows PowerShell.evtx",
+       121
+      ],
+      [
+       "Windows PowerShell.evtx",
+       132
+      ],
+      [
+       "Windows PowerShell.evtx",
+       17
+      ],
+      [
+       "Windows PowerShell.evtx",
+       26
+      ]
+     ],
+     "only_official": [],
+     "missing_fields": []
+    }
+   ]
+  }
+ ]
+}

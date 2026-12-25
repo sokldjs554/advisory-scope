@@ -52,3 +52,38 @@ jobs:
       - name: Logs on failure
         if: failure()
         run: docker compose logs
+
+  crosscheck:
+    # 룰 실행기의 결과를 SigmaHQ의 검사 도구와 다시 대조해, 커밋된 보고서와 같은지 본다.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install uv
+          uv sync --locked
+
+      - name: Fetch pinned rules, checker and one benign log set
+        run: |
+          uv run python -m ruleproof.data.fetch sigma evtx-sigma-checker baseline-win7-x86
+          mkdir -p data/cache/extracted
+          tar -xzf data/cache/baseline-win7-x86/win7-x86.tgz -C data/cache/extracted
+
+      - name: Compare with the official checker
+        run: >
+          uv run python scripts/crosscheck.py
+          --sigma data/cache/sigma
+          --checker data/cache/evtx-sigma-checker/evtx-sigma-checker
+          --baseline data/cache/extracted/win7-x86
+          --out crosscheck-result.json
+          --check-against reports/crosscheck.json
+
+      - name: Document matches the report
+        run: uv run python scripts/render_crosscheck.py --check

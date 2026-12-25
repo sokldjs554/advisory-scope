@@ -1,0 +1,329 @@
+# Windows 로그 소스 대응표. 손으로 고치지 않는다.
+# 출처: https://github.com/SigmaHQ/sigma tests/thor.yml
+# 커밋: 7e5653f48a85fd2e12f79f2ead7451776e49dce0
+# 생성: scripts/build_logsource_map.py
+categories:
+  antivirus:
+  - any_product: true
+    conditions:
+      EventID:
+      - 1006
+      - 1007
+      - 1008
+      - 1009
+      - 1010
+      - 1011
+      - 1012
+      - 1017
+      - 1018
+      - 1019
+      - 1115
+      - 1116
+    field_mapping:
+      Filename: Path
+      Signature: ThreatName
+    service: windefend
+  clipboard_change:
+  - conditions:
+      EventID:
+      - 24
+    service: sysmon
+  create_remote_thread:
+  - conditions:
+      EventID:
+      - 8
+    service: sysmon
+  create_stream_hash:
+  - conditions:
+      EventID:
+      - 15
+    service: sysmon
+  dns_query:
+  - conditions:
+      EventID:
+      - 22
+    service: sysmon
+  driver_load:
+  - conditions:
+      EventID:
+      - 6
+    service: sysmon
+  file_block_executable:
+  - conditions:
+      EventID:
+      - 27
+    service: sysmon
+  file_block_shredding:
+  - conditions:
+      EventID:
+      - 28
+    service: sysmon
+  file_change:
+  - conditions:
+      EventID:
+      - 2
+    service: sysmon
+  file_delete:
+  - conditions:
+      EventID:
+      - 23
+    service: sysmon
+  file_delete_detected:
+  - conditions:
+      EventID:
+      - 26
+    service: sysmon
+  file_event:
+  - conditions:
+      EventID:
+      - 11
+    service: sysmon
+  file_executable_detected:
+  - conditions:
+      EventID:
+      - 29
+    service: sysmon
+  image_load:
+  - conditions:
+      EventID:
+      - 7
+    service: sysmon
+  network_connection:
+  - conditions:
+      EventID:
+      - 3
+    service: sysmon
+  pipe_created:
+  - conditions:
+      EventID:
+      - 17
+    service: sysmon
+  - conditions:
+      EventID:
+      - 18
+    service: sysmon
+  process_access:
+  - conditions:
+      EventID:
+      - 10
+    service: sysmon
+  process_creation:
+  - conditions:
+      EventID:
+      - 1
+    service: sysmon
+  - conditions:
+      EventID:
+      - 4688
+    field_mapping:
+      Image: NewProcessName
+      ParentImage: ParentProcessName
+    service: security
+  process_tampering:
+  - conditions:
+      EventID:
+      - 25
+    service: sysmon
+  process_termination:
+  - conditions:
+      EventID:
+      - 5
+    service: sysmon
+  ps_classic_provider_start:
+  - conditions:
+      EventID:
+      - 600
+    service: powershell-classic
+  ps_classic_script:
+  - conditions:
+      EventID:
+      - 800
+    service: powershell-classic
+  ps_classic_start:
+  - conditions:
+      EventID:
+      - 400
+    service: powershell-classic
+  ps_module:
+  - conditions:
+      EventID:
+      - 4103
+    service: powershell
+  ps_script:
+  - conditions:
+      EventID:
+      - 4104
+    service: powershell
+  raw_access_thread:
+  - conditions:
+      EventID:
+      - 9
+    service: sysmon
+  registry_add:
+  - conditions:
+      EventID:
+      - 12
+      EventType:
+      - CreateKey
+    service: sysmon
+  registry_delete:
+  - conditions:
+      EventID:
+      - 12
+      EventType:
+      - DeleteKey
+    service: sysmon
+  - conditions:
+      EventID:
+      - 12
+      EventType:
+      - DeleteValue
+    service: sysmon
+  registry_event:
+  - conditions:
+      EventID:
+      - 12
+    service: sysmon
+  - conditions:
+      EventID:
+      - 13
+    service: sysmon
+  - conditions:
+      EventID:
+      - 14
+    service: sysmon
+  registry_rename:
+  - conditions:
+      EventID:
+      - 14
+    service: sysmon
+  registry_set:
+  - conditions:
+      EventID:
+      - 13
+    service: sysmon
+  sysmon_error:
+  - conditions:
+      EventID:
+      - 255
+    service: sysmon
+  sysmon_status:
+  - conditions:
+      EventID:
+      - 4
+    service: sysmon
+  - conditions:
+      EventID:
+      - 16
+    service: sysmon
+  wmi_event:
+  - conditions:
+      EventID:
+      - 19
+    service: sysmon
+  - conditions:
+      EventID:
+      - 20
+    service: sysmon
+  - conditions:
+      EventID:
+      - 21
+    service: sysmon
+services:
+  application:
+  - Application
+  application-experience:
+  - Microsoft-Windows-Application-Experience/Program-Telemetry
+  - Microsoft-Windows-Application-Experience/Program-Compatibility-Assistant
+  applocker:
+  - Microsoft-Windows-AppLocker/MSI and Script
+  - Microsoft-Windows-AppLocker/EXE and DLL
+  - Microsoft-Windows-AppLocker/Packaged app-Deployment
+  - Microsoft-Windows-AppLocker/Packaged app-Execution
+  appmodel-runtime:
+  - Microsoft-Windows-AppModel-Runtime/Admin
+  appxdeployment-server:
+  - Microsoft-Windows-AppXDeploymentServer/Operational
+  appxpackaging-om:
+  - Microsoft-Windows-AppxPackaging/Operational
+  bitlocker:
+  - Microsoft-Windows-BitLocker/BitLocker Management
+  bits-client:
+  - Microsoft-Windows-Bits-Client/Operational
+  capi2:
+  - Microsoft-Windows-CAPI2/Operational
+  certificateservicesclient-lifecycle-system:
+  - Microsoft-Windows-CertificateServicesClient-Lifecycle-System/Operational
+  codeintegrity-operational:
+  - Microsoft-Windows-CodeIntegrity/Operational
+  dhcp:
+  - Microsoft-Windows-DHCP-Server/Operational
+  diagnosis-scripted:
+  - Microsoft-Windows-Diagnosis-Scripted/Operational
+  dns-client:
+  - Microsoft-Windows-DNS Client Events/Operational
+  firewall-as:
+  - Microsoft-Windows-Windows Firewall With Advanced Security/Firewall
+  hyper-v-worker:
+  - Microsoft-Windows-Hyper-V-Worker
+  iis-configuration:
+  - Microsoft-IIS-Configuration/Operational
+  kernel-event-tracing:
+  - Microsoft-Windows-Kernel-EventTracing
+  kernel-shimengine:
+  - Microsoft-Windows-Kernel-ShimEngine/Operational
+  - Microsoft-Windows-Kernel-ShimEngine/Diagnostic
+  ldap:
+  - Microsoft-Windows-LDAP-Client/Debug
+  lsa-server:
+  - Microsoft-Windows-LSA/Operational
+  msexchange-management:
+  - MSExchange Management
+  ntfs:
+  - Microsoft-Windows-Ntfs/Operational
+  ntlm:
+  - Microsoft-Windows-NTLM/Operational
+  openssh:
+  - OpenSSH/Operational
+  powershell:
+  - Microsoft-Windows-PowerShell/Operational
+  - PowerShellCore/Operational
+  powershell-classic:
+  - Windows PowerShell
+  printservice-admin:
+  - Microsoft-Windows-PrintService/Admin
+  printservice-operational:
+  - Microsoft-Windows-PrintService/Operational
+  security:
+  - Security
+  security-mitigations:
+  - Microsoft-Windows-Security-Mitigations/Kernel Mode
+  - Microsoft-Windows-Security-Mitigations/User Mode
+  sense:
+  - Microsoft-Windows-SENSE/Operational
+  servicebus-client:
+  - Microsoft-ServiceBus-Client/Admin
+  - Microsoft-ServiceBus-Client/Operational
+  shell-core:
+  - Microsoft-Windows-Shell-Core/Operational
+  smbclient-connectivity:
+  - Microsoft-Windows-SmbClient/Connectivity
+  smbclient-security:
+  - Microsoft-Windows-SmbClient/Security
+  smbserver-connectivity:
+  - Microsoft-Windows-SMBServer/Connectivity
+  sysmon:
+  - Microsoft-Windows-Sysmon/Operational
+  system:
+  - System
+  taskscheduler:
+  - Microsoft-Windows-TaskScheduler/Operational
+  terminalservices-localsessionmanager:
+  - Microsoft-Windows-TerminalServices-LocalSessionManager/Operational
+  vhdmp:
+  - Microsoft-Windows-VHDMP/Operational
+  windefend:
+  - Microsoft-Windows-Windows Defender/Operational
+  wmi:
+  - Microsoft-Windows-WMI-Activity/Operational
+source_commit: 7e5653f48a85fd2e12f79f2ead7451776e49dce0

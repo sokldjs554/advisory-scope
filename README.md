@@ -2,13 +2,14 @@
 
 놓친 공격 로그를 받아 탐지룰(Sigma)을 고치고, 예전 공격과 정상 로그에 다시 돌려 검증하는 도구.
 
-> **현재 상태: 0단계.** 프로젝트 뼈대와 외부 자료 검증까지만 있다. 룰 실행기, 룰 수정 에이전트, 화면은 아직 없다. 계획은 [`docs/roadmap.md`](docs/roadmap.md)에 있다.
+> **현재 상태: 1단계.** 룰 실행기까지 있다. 룰을 고치는 에이전트와 화면은 아직 없다. 계획은 [`docs/roadmap.md`](docs/roadmap.md)에 있다.
 
 ## 지금 되는 것
 
-- 평가에 쓸 외부 자료의 목록과 검증: 주소, 고정된 버전, sha256, 라이선스를 [`data/sources.yml`](data/sources.yml)에 두고, 받은 파일의 해시가 다르면 쓰지 않는다.
-- PostgreSQL과 앱 컨테이너, 조회 전용 DB 역할.
-- 상태 확인 API(`/healthz`): DB에 실제로 질의한 결과만 보고한다.
+- **룰 실행기.** Sigma 룰과 로그(EVTX, Windows 이벤트 XML)를 넣으면 어느 이벤트가 걸렸는지 돌려준다. 실행하지 못한 룰이나 그 로그로 평가할 수 없는 룰은 "걸린 것 없음"과 구분해 보고한다. 설계와 검증은 [`docs/runner.md`](docs/runner.md).
+- **공식 도구와의 대조.** SigmaHQ가 CI에서 쓰는 검사 도구와 같은 룰, 같은 로그로 결과를 비교했다. 결과는 [`reports/crosscheck.json`](reports/crosscheck.json)에 있고, CI가 매번 다시 돌려 같은지 확인한다.
+- **결과 기록.** 룰 판본, 로그 묶음, 실행 결과를 PostgreSQL에 중복 없이 남긴다.
+- **외부 자료 검증.** 주소, 고정된 버전, sha256, 라이선스를 [`data/sources.yml`](data/sources.yml)에 두고, 받은 파일의 해시가 다르면 쓰지 않는다.
 
 ## 실행
 
@@ -28,14 +29,28 @@ make up        # PostgreSQL과 앱을 컨테이너로 띄운다
 make test-all  # DB가 필요한 테스트까지
 ```
 
-외부 자료 받기:
+### 룰을 로그에 돌려 보기
+
+공개된 공격 녹화 로그 하나를 받아 이벤트 저장소로 만든다.
 
 ```bash
-uv run python -m ruleproof.data.fetch --list
+uv run python -m ruleproof.data.fetch sigma attack-t1003.001-atomic
 ```
 
 ```bash
-uv run python -m ruleproof.data.fetch evtx-sigma-checker baseline-win7-x86
+uv run python -m ruleproof.cli ingest data/cache/attack-t1003.001-atomic --name t1003 --out data/cache/t1003.sqlite
+```
+
+SigmaHQ의 룰 하나를 그 로그에 돌린다.
+
+```bash
+uv run python -m ruleproof.cli run data/cache/sigma/rules/windows/process_access/proc_access_win_lsass_memdump.yml data/cache/t1003.sqlite
+```
+
+### 공식 도구와의 대조를 다시 돌리기
+
+```bash
+make crosscheck
 ```
 
 ## 하지 않는 것

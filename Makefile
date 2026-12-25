@@ -1,4 +1,4 @@
-.PHONY: install lint type test test-all up down
+.PHONY: install lint type test test-all up down crosscheck
 
 install:
 	uv sync
@@ -25,3 +25,13 @@ up:
 
 down:
 	docker compose down -v
+
+# 공식 검사 도구와의 대조를 다시 돌려 커밋된 보고서와 비교한다
+crosscheck:
+	uv run python -m ruleproof.data.fetch sigma evtx-sigma-checker baseline-win7-x86
+	mkdir -p data/cache/extracted
+	tar -xzf data/cache/baseline-win7-x86/win7-x86.tgz -C data/cache/extracted
+	uv run python scripts/crosscheck.py --sigma data/cache/sigma \
+		--checker data/cache/evtx-sigma-checker/evtx-sigma-checker \
+		--baseline data/cache/extracted/win7-x86 \
+		--out data/cache/crosscheck-result.json --check-against reports/crosscheck.json
