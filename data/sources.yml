@@ -1,0 +1,102 @@
+# 평가와 개발에 쓰는 외부 자료 목록.
+# 자료 자체는 저장소에 넣지 않는다. `python -m ruleproof.data.fetch <이름>`으로 받고,
+# 크기와 sha256이 아래 값과 다르면 쓰지 않는다.
+verified_on: "2026-12-25"
+
+sources:
+  - kind: git
+    name: sigma
+    url: https://github.com/SigmaHQ/sigma
+    commit: 7e5653f48a85fd2e12f79f2ead7451776e49dce0
+    license: DRL-1.1
+    role: 사람이 쓴 탐지룰(기준선)과 룰별 공격 샘플(regression_data)
+    notes: 룰은 Detection Rule License 1.1. 재배포하려면 저작자 표시가 필요하다.
+
+  - kind: git
+    name: attack-data
+    url: https://github.com/splunk/attack_data
+    commit: 5950536c6392deaf5332da997ce41c48f4ac4e05
+    license: Apache-2.0
+    role: 공격 기법별 녹화 로그의 색인(로그 본문은 LFS 파일이라 아래에 따로 적는다)
+
+  - kind: file
+    name: evtx-sigma-checker
+    url: https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/evtx-sigma-checker
+    version: v0.8.5
+    sha256: d672e07a516f3f72eaae8244f99fa2c5b133885a4401eb05a272903857d767e2
+    size: 7068365
+    license: Apache-2.0
+    role: SigmaHQ가 CI에서 쓰는 룰 검사 도구. 우리 실행기의 결과를 대조하는 기준
+    notes: 저장소 라이선스는 Apache-2.0이다. 실행 파일 자체의 조건은 따로 확인하지 못했다. 재배포하지 않는다.
+
+  - kind: file
+    name: baseline-win7-x86
+    url: https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win7-x86.tgz
+    version: v0.8.5
+    sha256: e755f3cd48f8a3dc8877c46622339cd44fa0929981fcfd79ada63c2bafb62b9f
+    size: 11109250
+    license: Apache-2.0
+    role: 정상 로그 (Windows 7)
+
+  - kind: file
+    name: baseline-win10-client
+    url: https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win10-client.tgz
+    version: v0.8.5
+    sha256: d48f1b328d48db6c6dfaa9b6e232dbb454d93e833c6e1248efc0faf690b6808e
+    size: 70844052
+    license: Apache-2.0
+    role: 정상 로그 (Windows 10)
+
+  - kind: file
+    name: baseline-win11-client
+    url: https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win11-client.tgz
+    version: v0.8.5
+    sha256: 6caab8391ac3cf7135e2fd5f545c7b116a2b445ec061f83d05873f8081ff0202
+    size: 133144670
+    license: Apache-2.0
+    role: 정상 로그 (Windows 11)
+
+  - kind: file
+    name: baseline-win11-client-2023
+    url: https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win11-client-2023.tgz
+    version: v0.8.5
+    sha256: 739079e63fc8a81d0b20eff6ee76b2f104a0cf6df115802c9bca128417c1e117
+    size: 169460461
+    license: Apache-2.0
+    role: 정상 로그 (Windows 11, 2023년 수집)
+
+  - kind: file
+    name: baseline-win2022-evtx
+    url: https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win2022-evtx.tgz
+    version: v0.8.5
+    sha256: 29406757f9761b56372d40550c9bef4eb2bf82ec21ba15115910742b03c4aab2
+    size: 27433731
+    license: Apache-2.0
+    role: 정상 로그 (Windows Server 2022)
+
+  - kind: file
+    name: baseline-win2022-ad
+    url: https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win2022-ad.tgz
+    version: v0.8.5
+    sha256: dde89557c8dd19756d1fb4797f566aaa94509847c2740968bf04b5bea0b34ec1
+    size: 65991035
+    license: Apache-2.0
+    role: 정상 로그 (Windows Server 2022, Active Directory)
+
+  - kind: file
+    name: baseline-win2022-azure
+    url: https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/win2022-0-20348-azure.tgz
+    version: v0.8.5
+    sha256: 4b3337d857f8e03273f831ad25db75e02a5a8b26b5ec14bb63727459250a5a73
+    size: 143223928
+    license: Apache-2.0
+    role: 정상 로그 (Windows Server 2022, Azure)
+
+  - kind: file
+    name: attack-t1003.001-atomic
+    url: https://media.githubusercontent.com/media/splunk/attack_data/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1003.001/atomic_red_team/windows-sysmon.log
+    version: 5950536c6392deaf5332da997ce41c48f4ac4e05
+    sha256: a1905850598f1e943708c3329190e29c6cb046389c1575cb2afd6369b5f269f1
+    size: 14235927
+    license: Apache-2.0
+    role: 공격 녹화 로그 (T1003.001 자격 증명 탈취, Sysmon 7,960건). 0단계 확인에 쓴 표본

@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ruleproof
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-admin}
+      RULEPROOF_APP_PASSWORD: ${RULEPROOF_APP_PASSWORD:-dev-app}
+      RULEPROOF_RO_PASSWORD: ${RULEPROOF_RO_PASSWORD:-dev-readonly}
+    volumes:
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+      - dbdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ruleproof"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      RULEPROOF_DATABASE_URL: postgresql://ruleproof_app:${RULEPROOF_APP_PASSWORD:-dev-app}@db:5432/ruleproof
+      RULEPROOF_READONLY_DATABASE_URL: postgresql://ruleproof_ro:${RULEPROOF_RO_PASSWORD:-dev-readonly}@db:5432/ruleproof
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: ["sh", "-c", "python -m ruleproof.db.migrate && uvicorn ruleproof.api.app:app --host 0.0.0.0 --port 8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u, sys; sys.exit(0 if u.urlopen('http://127.0.0.1:8000/healthz', timeout=2).status == 200 else 1)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  dbdata:
