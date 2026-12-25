@@ -27,7 +27,7 @@
 | 0 | 자료 사전 측정 (공격 샘플 474개, 정상 로그 7종, 공격 녹화 로그) | Claude | 결과는 `docs/data-sources.md` |
 | 0 | 자료 목록과 해시 검증 (`data/sources.yml`, `ruleproof.data`) | Claude | |
 | 0 | 컨테이너 구성, 조회 전용 DB 역할, 마이그레이션 | Claude | |
-| 0 | 상태 확인 API, 테스트 17개, CI 설정 | Claude | CI는 GitHub에서 아직 실행하지 못함 |
+| 0 | 상태 확인 API, 테스트 17개, CI 설정 | Claude | |
 | 0 | 로드맵, 자료 출처 문서 | Claude | |
 
 ## 사용자 과제
